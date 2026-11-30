@@ -64,7 +64,7 @@ dev = [
     "diff-cover>=8.0.0",
     # Linting & formatting
     "ruff>=0.4.0",
-    "ty>=0.0.30",
+    "ty>=0.0.115",
     "pre-commit>=3.6.0",
     # Security
     "bandit>=1.7.10",
@@ -327,5 +327,5 @@ timer = "perf_counter"
 
 [dependency-groups]
 dev = [
-    "ty>=0.0.30",
+    "ty>=0.0.115",
 ]
