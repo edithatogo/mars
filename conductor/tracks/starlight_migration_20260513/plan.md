@@ -71,3 +71,48 @@
 - [ ] Verify `pnpm run build` succeeds
 - [ ] Verify GH Pages deployment works
 - [ ] Remove `mkdocs.yml` once migration is confirmed stable
+
+## Maintenance: Astro runtime floor (2026-11-15)
+
+- [x] Diagnose PR #217 documentation build failure: Node.js 22.12.0 is below Astro 7.4.7's declared minimum of 22.23.4.
+- [~] Align the documentation CI pin, package engine floor, and documented runtime requirement with Node.js 22.23.4; exact-head hosted verification is pending.
+- [ ] Verify the repaired PR's frozen pnpm installation, production build with internal-link validation, and Pages artifact upload; deployment remains skipped for pull requests.
+- [ ] Resolve the independent Python dependency-audit findings and require all applicable security, Python, Rust, binding, quality, and coverage checks before merge. The observed PR #217 audit reported 103 vulnerabilities in 10 packages and did not reach cargo-audit.
+
+Static configuration and locked engine-range checks validate only the Node-floor repair. A complete local documentation build and full repository gates were not run during this review; no existing migration checklist item is marked complete by this maintenance note.
+
+
+## Maintenance consolidation (2026-12-17)
+
+PR #256 consolidates the dependency updates and review repairs from #217,
+#223, #231, #233, #242, #244, #248, #249, and #255. Their inspected heads
+are retained as merge parents so each source change stays attributable.
+
+- The supported Python floor is explicitly 3.11 across metadata, packaging,
+  documentation, and the CI matrix. The native uv lock selects patched
+  Pillow, Tornado, filelock, and virtualenv without a vulnerable 3.10 split.
+- mkdocstrings 1.0.8 and ty 1.4.0 are locked. Strict type checking keeps
+  warnings fatal; redundant casts are removed and the cluster protocol
+  describes the read-only names of its frozen backend implementations.
+- Astro 7.4.7, sitemap 3.7.8, and links-validator 0.25.3 are retained with
+  Node 22.23.4. Starlight now registers the existing docs collection, and
+  the build checks real content pages plus the generated sitemap.
+- The ESLint 10 hook has an explicit flat configuration and runs in CI.
+  The docs build guard is included in its JavaScript scope.
+- Native pnpm auditing identified additional transitive updates. Overrides
+  pin js-yaml 4.3.3, i18next 26.7.2, postcss-selector-parser 6.1.6, and
+  css-what 8.1.0. The first three remain within their consumer ranges.
+  css-what 8.1.0 covers its security fixes while SVGO 4.1.0 still
+  declares css-what 7. The package changed to ESM in version 8; both SVGO
+  and css-select use ESM imports, and the supported Node floor exceeds
+  css-what's Node 20.19 minimum. Full SVG/build compatibility remains a
+  required qualification; the override is not an audit exemption.
+- Astro telemetry is disabled in the documentation CI job.
+
+Local qualification completed strict ty checking, Ruff checks and formatting,
+MkDocs strict build, 73 focused Python tests, and parsing all 77 MDX pages.
+The exported Python graph has no reported advisories on Python 3.11 or 3.12.
+The local executor repeatedly restarted during full Astro installation/build;
+that is not a passing build. Exact-head hosted documentation, native runtime,
+scientific, coverage, and security checks must all pass before merge. Only
+then may verified superseded source PRs be closed and eligible branches pruned.

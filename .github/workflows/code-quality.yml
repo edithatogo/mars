@@ -49,6 +49,7 @@ jobs:
           uv run pre-commit run --all-files ruff | tee "$CI_LOG_DIR/pre-commit-ruff.log"
           uv run pre-commit run --all-files ruff-format | tee "$CI_LOG_DIR/pre-commit-ruff-format.log"
           uv run pre-commit run --all-files codespell | tee "$CI_LOG_DIR/pre-commit-codespell.log"
+          uv run pre-commit run --all-files eslint | tee "$CI_LOG_DIR/pre-commit-eslint.log"
           uv run pre-commit run --all-files check-yaml | tee "$CI_LOG_DIR/pre-commit-yaml.log"
           uv run pre-commit run --all-files check-toml | tee "$CI_LOG_DIR/pre-commit-toml.log"
           uv run pre-commit run --all-files check-merge-conflict | tee "$CI_LOG_DIR/pre-commit-merge.log"

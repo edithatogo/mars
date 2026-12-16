@@ -63,7 +63,7 @@ dev = [
     "diff-cover>=8.0.0",
     # Linting & formatting
     "ruff>=0.4.0",
-    "ty>=0.0.30",
+    "ty>=0.0.115",
     "pre-commit>=3.6.0",
     # Security
     "bandit>=1.7.10",
@@ -81,7 +81,7 @@ dev = [
     # Documentation
     "mkdocs>=1.5.0",
     "mkdocs-material>=9.5.0",
-    "mkdocstrings[python]>=0.24.0",
+    "mkdocstrings[python]>=1.0.8",
     "mike>=2.0.0",
     # Release
     "python-semantic-release>=9.0.0",
@@ -328,5 +328,5 @@ timer = "perf_counter"
 
 [dependency-groups]
 dev = [
-    "ty>=0.0.30",
+    "ty>=0.0.115",
 ]
