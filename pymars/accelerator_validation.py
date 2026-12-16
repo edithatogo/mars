@@ -6,11 +6,13 @@ import statistics
 import time
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any, Generator, Iterable
 
 
 @contextmanager
-def _env_override(module: Any, key: str, value: str | None) -> Iterator[None]:
+def _env_override(
+    module: Any, key: str, value: str | None
+) -> Generator[None, None, None]:
     previous = module.environ.get(key)
     if value is None:
         module.environ.pop(key, None)
