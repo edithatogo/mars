@@ -1,5 +1,7 @@
 # Requirements
 
+The supported Python interpreter minimum is 3.11.
+
 Core requirements remain unchanged:
 
 - preserve the `pymars` import style

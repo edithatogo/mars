@@ -10,7 +10,7 @@ This document outlines the steps needed to release version 1.0.1 of pymars to Te
 - Fixed GitHub Pages workflow to properly deploy documentation to docs folder on main branch
 
 ## Prerequisites
-- Python 3.8+
+- Python 3.11+
 - `build` package: `pip install build`
 - `twine` package: `pip install twine`
 - Valid PyPI and TestPyPI account credentials

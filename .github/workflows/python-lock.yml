@@ -1,0 +1,54 @@
+name: Python lock qualification
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - scripts/regenerate_python_lock_candidate.py
+      - .github/workflows/python-lock.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-lock-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-lock:
+    name: Python lock coherence
+    if: github.event.pull_request.number == 256
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact proposed head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Install the native resolver
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.15
+          python-version: '3.12'
+          enable-cache: false
+
+      - name: Generate a reviewable lock candidate
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: uv run --no-project --python 3.12 python scripts/regenerate_python_lock_candidate.py
+
+      - name: Preserve the candidate and its input hashes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: python-lock-candidate
+          path: lock-candidate/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Require the generated lock to be committed
+        run: git diff --exit-code --quiet -- uv.lock

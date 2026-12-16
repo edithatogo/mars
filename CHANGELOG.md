@@ -14,6 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Raise the supported Python minimum to 3.11 for the next release. Package metadata,
+  CI interpreter selection, contributor documentation, and packaging recipes now
+  agree on this floor. This permits the maintained Pillow and Tornado security
+  releases; Python 3.10 is no longer in the supported test matrix.
+
+### Security
+
+- Require patched Pillow 13, Tornado 6.6.2, filelock 4.3.0, and virtualenv 21.18.1
+  in the development dependency graph. Regenerate the lock with uv and retain
+  the existing dependency audit, native runtime, and scientific conformance gates.
+
 ## [1.0.0-beta.1] - 2025-02-02
 ### Added
 - Initial release of pure Python MARS implementation

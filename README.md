@@ -59,6 +59,9 @@ Near-term priorities are:
 
 ## Installation
 
+Python 3.11 or later is required for this development line and the next release.
+Upgrade your interpreter before installing or developing this version.
+
 **Note:** Install mars inside a Python virtual environment to silence `pip` warnings about running as root.
 
 Install the published distribution from PyPI:

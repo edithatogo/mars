@@ -4,7 +4,7 @@
 This document outlines the development process, coding standards, and best practices for contributing to pymars.
 
 ## Prerequisites
-- Python 3.8 or higher
+- Python 3.11 or higher
 - Git
 - A code editor with Python support
 
