@@ -10,9 +10,7 @@ from typing import Any, Generator, Iterable
 
 
 @contextmanager
-def _env_override(
-    module: Any, key: str, value: str | None
-) -> Generator[None, None, None]:
+def _env_override(module: Any, key: str, value: str | None) -> Generator[None]:
     previous = module.environ.get(key)
     if value is None:
         module.environ.pop(key, None)

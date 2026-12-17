@@ -714,7 +714,7 @@ class Earth(BaseEstimator, RegressorMixin):
 
         try:
             rust_spec = self.get_model_spec()
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             rust_spec = None
 
         rust_prediction = (

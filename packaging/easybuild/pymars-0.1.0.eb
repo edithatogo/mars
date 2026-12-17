@@ -2,6 +2,8 @@
 #
 # This file records the source-install assumptions for HPC-style packaging and
 # keeps the lane isolated from runtime code and shared release registries.
+# Python and numerical package versions follow the Python 3.14 lock candidate;
+# the site toolchain/module combination still requires independent HPC validation.
 
 name = 'MarsEarth'
 version = '1.0.4'
@@ -12,10 +14,10 @@ description = "Source-install sketch for the mars-earth package family."
 toolchain = {'name': 'foss', 'version': '2024a'}
 
 dependencies = [
-    ('Python', '3.11'),
-    ('NumPy', '1.26'),
-    ('SciPy', '1.13'),
-    ('scikit-learn', '1.5'),
+    ('Python', '3.14'),
+    ('NumPy', '2.4.4'),
+    ('SciPy', '1.17.1'),
+    ('scikit-learn', '1.8.0'),
 ]
 
 sources = [

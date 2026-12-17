@@ -1,7 +1,10 @@
 # Technology Stack: mars
 
 ## Core Language
-- **Python 3.9+** - Current public package and scikit-learn compatibility layer
+- **Python 3.14+** - Current development and next-release package floor; Python
+  3.14 is the declared qualification target. The owner selected this target on
+  2026-12-17. Future Python releases require their own validation before support
+  is claimed; the existing open-ended packaging constraint is retained.
 - **Rust 2021** - Shared computational core direction and current portable runtime prototype
 
 ## Dependencies

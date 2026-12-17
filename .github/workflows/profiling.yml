@@ -27,11 +27,11 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Set up Python 3.12
-        run: uv python install 3.12
+      - name: Set up Python 3.14
+        run: uv python install 3.14
 
       - name: Install dependencies
-        run: uv sync --extra dev --extra profiling
+        run: uv sync --locked --extra dev --extra profiling --python 3.14
 
       - name: Run Scalene profiler
         run: make profile

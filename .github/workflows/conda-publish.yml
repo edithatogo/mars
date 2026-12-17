@@ -58,11 +58,11 @@ jobs:
 
           requirements:
             host:
-              - python >=3.11
+              - python >=3.14
               - pip
               - setuptools >=61
             run:
-              - python >=3.11
+              - python >=3.14
               - numpy >=1.20.0
               - scikit-learn >=1.0.0
               - matplotlib-base >=3.4.0

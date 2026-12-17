@@ -682,7 +682,7 @@ def _predict_with_rust(spec: dict[str, Any], X: Any) -> np.ndarray | None:
         return None
     try:
         rows = _coerce_rows_for_rust(X)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
     return np.asarray(
         _rust_backend.predict_json(spec_to_json(spec), rows),
@@ -700,7 +700,7 @@ def _design_matrix_with_rust(spec: dict[str, Any], X: Any) -> np.ndarray | None:
         return None
     try:
         rows = _coerce_rows_for_rust(X)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
     return np.asarray(
         _rust_backend.design_matrix_json(spec_to_json(spec), rows),

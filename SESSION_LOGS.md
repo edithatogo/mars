@@ -2,6 +2,45 @@
 
 This file records significant decisions, tool outputs, and progress during development sessions for the `pymars` library.
 
+## 2026-12-17 Python 3.14 Support Migration (PR #256, In Progress)
+
+The owner selected Python 3.14 as the supported qualification runtime. Package
+metadata now requires Python >=3.14, and classifiers, tool targets, CI, tox,
+tracked `.python-version`, documentation and packaging sketches agree. The
+existing open-ended version policy remains; future Python releases need their
+own qualification. The consolidated dependency-repair history is preserved,
+including the concurrent native documentation security lock and retirement of
+its temporary generator in commit `5abb5000`.
+
+Native qualification used CPython 3.14.11. Native uv lock generation and a locked
+offline synchronization passed; the Rust-backed Python extension was compiled
+and loaded. Ruff checks and formatting, strict ty checks, the two runtime/coverage
+contract tests, and the strict MkDocs build passed. An audit of all 158 exported
+locked dependencies across the available extras found no known vulnerabilities
+and skipped no dependencies. This is not a container, HPC, Astro, release, or
+three-operating-system qualification.
+
+The complete local diagnostic test run retained all tests and the 90% coverage
+requirement: 343 passed, four failed, three existing tests skipped, and seven
+existing harness contracts xfailed. All four failures occur when the Python
+3.14 forkserver tries to create an AF_UNIX socket, which this executor denies
+with `PermissionError: [Errno 1] Operation not permitted`. A separate socket
+creation probe confirmed that local capability restriction. No multiprocessing
+mode or required test was changed to work around it. Coverage was 87.72%
+(2,542 of 2,898 lines), below the required 90%; the coverage deficit has not been
+attributed entirely to the environment failures.
+
+The run also showed that `pytest.ini` shadows the coverage options declared in
+`pyproject.toml`. Both existing full-test CI commands now explicitly collect
+`pymars` coverage and emit terminal/XML reports, preserving fail-fast, the 90%
+threshold and the three-OS matrix. Python 3.14 lint/format changes preserve the
+runtime AST except for the intended private Generator return annotation.
+Independent source review cleared the support migration and that follow-up.
+
+The task and track remain in progress. Hosted checks must establish the full
+scientific/native test, coverage, documentation and security results on the
+published candidate before merge. No phase completion or release is claimed.
+
 ## Session 1: Initial Project Setup & Planning
 
 **Date:** 2023-10-27 (Placeholder Date)

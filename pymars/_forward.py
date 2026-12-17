@@ -426,7 +426,7 @@ class ForwardPasser:
                 endspan_abs = max(0, endspan_abs)
                 if endspan_abs == 0:
                     endspan_abs = 1
-            except (ValueError, FloatingPointError):
+            except ValueError, FloatingPointError:
                 endspan_abs = 1
 
         count_parent_nonzero_for_minspan = 0.0  # Initialize for minspan calculation
@@ -501,7 +501,7 @@ class ForwardPasser:
                 min_span_float = 0.0 if inner_term <= 0 else -np.log2(inner_term) / 2.5
                 minspan_abs = round(min_span_float)
                 minspan_abs = max(0, minspan_abs)
-            except (ValueError, FloatingPointError):
+            except ValueError, FloatingPointError:
                 minspan_abs = 1
 
         final_allowable_knots = []

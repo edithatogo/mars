@@ -88,7 +88,7 @@ PR #256 consolidates the dependency updates and review repairs from #217,
 #223, #231, #233, #242, #244, #248, #249, and #255. Their inspected heads
 are retained as merge parents so each source change stays attributable.
 
-- The supported Python floor is explicitly 3.11 across metadata, packaging,
+- The owner-selected Python floor is now 3.14 across metadata, packaging,
   documentation, and the CI matrix. The native uv lock selects patched
   Pillow, Tornado, filelock, and virtualenv without a vulnerable 3.10 split.
 - mkdocstrings 1.0.8 and ty 1.4.0 are locked. Strict type checking keeps
@@ -109,7 +109,8 @@ are retained as merge parents so each source change stays attributable.
   required qualification; the override is not an audit exemption.
 - Astro telemetry is disabled in the documentation CI job.
 
-Local qualification completed strict ty checking, Ruff checks and formatting,
+Before the Python 3.14 migration, local qualification completed strict ty
+checking, Ruff checks and formatting,
 MkDocs strict build, 73 focused Python tests, and parsing all 77 MDX pages.
 The exported Python graph has no reported advisories on Python 3.11 or 3.12.
 The local executor repeatedly restarted during full Astro installation/build;

@@ -1,7 +1,9 @@
 # Installation
 
-Python 3.11 or later is required. The next release raises the support floor so
-patched Pillow and Tornado versions can be used throughout the dependency graph.
+Python 3.14 is the qualification target for current development and the next
+release. Package metadata requires Python 3.14 or later; later interpreter
+versions need separate validation. The selected dependency graph retains patched
+Pillow and Tornado releases.
 
 Install the published Python distribution with:
 

@@ -59,7 +59,9 @@ Near-term priorities are:
 
 ## Installation
 
-Python 3.11 or later is required for this development line and the next release.
+Python 3.14 is the qualification target for this development line and the next
+release. Package metadata requires Python 3.14 or later; newer interpreter
+versions need separate validation before support is claimed.
 Upgrade your interpreter before installing or developing this version.
 
 **Note:** Install mars inside a Python virtual environment to silence `pip` warnings about running as root.

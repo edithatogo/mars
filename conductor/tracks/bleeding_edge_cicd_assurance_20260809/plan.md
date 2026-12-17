@@ -1,5 +1,28 @@
 # Implementation Plan
 
+## PR #256 runtime support maintenance — 2026-12-17
+
+- [~] Apply the owner's Python 3.14 support decision to the current consolidated
+  dependency-repair branch, preserving its existing source commits and gates.
+- [~] Align package metadata, classifiers, tool targets, CI, tox, development
+  environment, documentation, and packaging sketches with Python 3.14.
+- [~] Regenerate the native uv lock and execute real Python 3.14 installation,
+  test, coverage, type, lint, and affected packaging checks.
+- [ ] Obtain fresh hosted checks on the final head before integration.
+
+The earlier proposed Python 3.11 floor is superseded by the owner's explicit
+Python 3.14 direction. Existing coverage and security requirements remain in
+force. Local runtime qualification does not certify the HPC packaging sketches,
+other operating systems, publication, or future Python releases.
+
+Qualification recorded in `SESSION_LOGS.md`: native CPython 3.14.11 build and
+locked synchronization, Ruff, strict ty, two support/coverage contract tests,
+MkDocs and the complete 158-dependency audit passed. The full diagnostic suite
+reported 343 passed, four AF_UNIX/forkserver failures, three existing skips,
+seven existing xfails and 87.72% coverage against the unchanged 90% requirement.
+Full qualification remains blocked; fresh hosted results are still required.
+The concurrent documentation security lock from `5abb5000` is preserved.
+
 ## Phase 0: Baseline, Isolation, and Control Architecture [checkpoint: 6df4033]
 
 - [x] Task: Establish the implementation baseline (36d0063)

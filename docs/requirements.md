@@ -1,6 +1,6 @@
 # Requirements
 
-The supported Python interpreter minimum is 3.11.
+The supported Python interpreter minimum is 3.14.
 
 Core requirements remain unchanged:
 

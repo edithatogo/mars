@@ -147,8 +147,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v4
-      - run: uv python install 3.12
-      - run: uv sync --extra dev
+      - run: uv python install 3.14
+      - run: uv sync --locked --extra dev --python 3.14
       - run: uv run pytest -q tests/test_model_spec.py tests/test_binding_conformance.py
       - name: Publish note
         run: echo "Python publishing remains handled by the existing release workflow for mars-earth on PyPI."
