@@ -11,8 +11,14 @@
 - [ ] Obtain fresh hosted checks on the final head before integration.
 - [~] Close the confirmed Windows coverage gap with worker protocol and public
   replay edge-case tests, preserving production behavior and the 90% threshold.
-  - Targeted CPython 3.14.11 qualification: 47 new contract cases passed;
-    full current-head hosted coverage qualification is still pending.
+  - The 47 new contract cases passed locally. Complete native hosted jobs on
+    `9fbf39af` passed: Windows/Ubuntu 394 tests and 90.58% coverage;
+    macOS 393 tests and 90.30% coverage, retaining existing skips/xfails.
+- [~] Resolve the independently reported Cargo audit and documentation link
+  failures while preserving every validation gate. The precise `serde_json`
+  lock update passes a fresh 77-dependency audit with no ignored advisories;
+  the MDX link repair preserves the validator and existing content.
+  - Fresh complete hosted qualification of the combined follow-up remains open.
 
 The earlier proposed Python 3.11 floor is superseded by the owner's explicit
 Python 3.14 direction. Existing coverage and security requirements remain in

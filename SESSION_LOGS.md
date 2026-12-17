@@ -2,6 +2,37 @@
 
 This file records significant decisions, tool outputs, and progress during development sessions for the `pymars` library.
 
+## 2026-12-17 Hosted Coverage and Remaining Gates (PR #256, In Progress)
+
+The complete native Python 3.14.11 jobs for `9fbf39af` passed on the GitHub
+pull-request merge checkout `d814bb36`. Windows and Ubuntu each reported 394
+passed, three skipped, seven xfailed, and 90.58% coverage. macOS reported 393
+passed, four skipped, seven xfailed, and 90.30% coverage. The existing 90%
+requirement, coverage scope, fixtures, and production Python code were retained.
+These results qualify the worker/replay test repair on that published source.
+
+The same head exposed two separate remaining failures. Dependency review,
+Bandit, and pip-audit passed, while Cargo audit found three advisories in the
+locked `serde_json` 1.0.149. A native precise Cargo update advances only that
+package's version and checksum to 1.0.157. Locked Cargo metadata passes, and
+Cargo audit 0.23.0 reports zero vulnerabilities across all 77 locked
+dependencies against RustSec database `34c4348e`, with no ignored advisories.
+The existing allowed yanked-version warning for `pin-project-lite` 0.2.17 is
+retained. No new native Rust compilation or runtime-suite result is claimed
+for this lock update.
+
+The documentation build installed its frozen pnpm graph and generated pages,
+then the unchanged link validator rejected 175 destinations in 39 checked-in
+MDX files. The follow-up normalizes those destinations to existing site routes
+or verified repository files while preserving labels, prose, frontmatter,
+code blocks, the dependency graph, and validator settings. All 26 unique repository-file targets already exist on main. With exact CI
+Node 22.23.4 and pnpm 10.32.1, a frozen install and the normal documentation
+build passed: 78 pages, all internal links valid, and output/sitemap checks
+successful. The same source also passed on supported Node 24.24.0.
+
+Fresh complete hosted checks on the combined security/documentation follow-up
+remain required before integration. The track remains in progress.
+
 ## 2026-12-17 Windows Coverage Follow-up (PR #256, In Progress)
 
 Hosted Windows job `153948269568` exercised commit `2da816f5` with CPython

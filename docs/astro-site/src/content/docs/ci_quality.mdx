@@ -17,7 +17,7 @@ This repo enforces a conservative quality gate:
   as the preferred Rust-side quality tools and the same commands recommended
   for local validation before pushing
 - Rust core observability and profiling guidance as documented in
-  [Rust Core Observability and Profiling](rust_core_observability), with
+  [Rust Core Observability and Profiling](/mars/rust_core_observability), with
   benchmarks and profiling artifacts kept out of the public API surface
 - R package build/check/manual validation when the R package is part of a
   release rehearsal
@@ -42,5 +42,5 @@ cargo test --manifest-path rust-runtime/Cargo.toml
 cargo bench --manifest-path rust-runtime/Cargo.toml --bench runtime_bench --no-run
 ```
 
-See [Supply Chain Security](supply_chain) for provenance and release
+See [Supply Chain Security](/mars/supply_chain) for provenance and release
 automation policy.

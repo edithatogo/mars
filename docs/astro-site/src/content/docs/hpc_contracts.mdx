@@ -11,7 +11,7 @@ This page defines what an HPC-ready `mars-earth` release is allowed to claim.
 It converts the archived HPC roadmap and packaging feasibility notes into
 testable contracts before implementation or external submission work starts.
 Parallel subagent execution guidance lives in
-[HPC Parallel Execution Guide](hpc_parallel_execution_guide.md).
+[HPC Parallel Execution Guide](/mars/hpc_parallel_execution_guide).
 
 The current project is not yet an HPC runtime. The contracts below are gates:
 a release, registry recipe, or foundation packet must not claim an HPC tier
@@ -96,7 +96,7 @@ text names the implemented contract level and limitation:
 
 - The script in `scripts/check_hpc_claims.py` is the canonical term/level gate.
 - The reviewer checklist lives in
-  [docs/hpc_claim_review_checklist.md](hpc_claim_review_checklist.md) and captures
+  [docs/hpc_claim_review_checklist.md](/mars/hpc_claim_review_checklist) and captures
   explicit H0-H4 review requirements.
 
 The claim check should start as a lightweight repository script and may later
@@ -257,7 +257,7 @@ As of 2026-05-11:
   EasyBuild, and conda-forge lanes are drafted); upstream PRs are still pending
   in external portals.
 - H1 parallel replay is implemented and measured with baseline runs in
-  [`docs/hpc_cpu_parallel_runtime_benchmarks.md`](hpc_cpu_parallel_runtime_benchmarks.md).
+  [`docs/hpc_cpu_parallel_runtime_benchmarks.md`](/mars/hpc_cpu_parallel_runtime_benchmarks).
 - H2 stable runtime boundary is implemented in the repository as an additive
   ABI versioned boundary with explicit row-major batch interchange, but release
   claims still require the documented host validation evidence.
