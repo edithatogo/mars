@@ -1,7 +1,10 @@
 # Technology Stack: mars
 
 ## Core Language
-- **Python 3.9+** - Current public package and scikit-learn compatibility layer
+- **Python 3.14+** - Current development and next-release package floor; Python
+  3.14 is the declared qualification target. The owner selected this target on
+  2026-12-17. Future Python releases require their own validation before support
+  is claimed; the existing open-ended packaging constraint is retained.
 - **Rust 2021** - Shared computational core direction and current portable runtime prototype
 
 ## Dependencies
@@ -73,6 +76,7 @@
   audit contracts
 
 ## Documentation
+- **Node.js 22.23.4** — Documentation CI pin; the docs package requires Node.js >=22.23.4 to satisfy Astro 7.4.7 (runtime floor aligned 2026-11-15).
 - **Starlight (Astro)** — Static site generation for documentation (ACTIVE; replaced mkdocs Material 2026-05-13)
 - **@astrojs/sitemap** — Sitemap generation for SEO
 - **starlight-polyglot** — Plugin generating API docs from Python source code (entryPoints: `pymars`)

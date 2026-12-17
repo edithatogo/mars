@@ -115,9 +115,9 @@ jobs:
 
       - run: chmod +x "$MARS_RUNTIME_BIN"
 
-      - run: uv python install 3.12
+      - run: uv python install 3.14
 
-      - run: uv sync --extra dev
+      - run: uv sync --locked --extra dev --python 3.14
 
       - name: Build Python distribution
         run: uv build

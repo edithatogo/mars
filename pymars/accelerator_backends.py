@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 from dataclasses import dataclass
-from typing import Any, cast
+from typing import Any
 
 import numpy as np
 
@@ -90,7 +90,7 @@ class ArrayModuleAcceleratorBackend(OptionalModuleBackend):
         if not columns:
             return np.empty((int(rows.shape[0]), 0), dtype=float)
         matrix = xp.stack(columns, axis=1)
-        return cast("np.ndarray", np.asarray(_to_host_array(matrix), dtype=float))
+        return np.asarray(_to_host_array(matrix), dtype=float)
 
     def predict(self, spec_or_path: dict[str, Any] | str, X: Any) -> np.ndarray:
         """Predict from a portable ModelSpec through the array module."""
@@ -103,7 +103,7 @@ class ArrayModuleAcceleratorBackend(OptionalModuleBackend):
         if matrix.shape[1] != coefficients.shape[0]:
             raise ValueError("Model spec must contain one coefficient per basis term.")
         predictions = matrix @ coefficients
-        return cast("np.ndarray", np.asarray(_to_host_array(predictions), dtype=float))
+        return np.asarray(_to_host_array(predictions), dtype=float)
 
 
 def _to_host_array(value: Any) -> Any:

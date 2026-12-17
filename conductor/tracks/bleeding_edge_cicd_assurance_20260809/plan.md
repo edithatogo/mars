@@ -1,5 +1,38 @@
 # Implementation Plan
 
+## PR #256 runtime support maintenance — 2026-12-17
+
+- [~] Apply the owner's Python 3.14 support decision to the current consolidated
+  dependency-repair branch, preserving its existing source commits and gates.
+- [~] Align package metadata, classifiers, tool targets, CI, tox, development
+  environment, documentation, and packaging sketches with Python 3.14.
+- [~] Regenerate the native uv lock and execute real Python 3.14 installation,
+  test, coverage, type, lint, and affected packaging checks.
+- [ ] Obtain fresh hosted checks on the final head before integration.
+- [~] Close the confirmed Windows coverage gap with worker protocol and public
+  replay edge-case tests, preserving production behavior and the 90% threshold.
+  - The 47 new contract cases passed locally. Complete native hosted jobs on
+    `9fbf39af` passed: Windows/Ubuntu 394 tests and 90.58% coverage;
+    macOS 393 tests and 90.30% coverage, retaining existing skips/xfails.
+- [~] Resolve the independently reported Cargo audit and documentation link
+  failures while preserving every validation gate. The precise `serde_json`
+  lock update passes a fresh 77-dependency audit with no ignored advisories;
+  the MDX link repair preserves the validator and existing content.
+  - Fresh complete hosted qualification of the combined follow-up remains open.
+
+The earlier proposed Python 3.11 floor is superseded by the owner's explicit
+Python 3.14 direction. Existing coverage and security requirements remain in
+force. Local runtime qualification does not certify the HPC packaging sketches,
+other operating systems, publication, or future Python releases.
+
+Qualification recorded in `SESSION_LOGS.md`: native CPython 3.14.11 build and
+locked synchronization, Ruff, strict ty, two support/coverage contract tests,
+MkDocs and the complete 158-dependency audit passed. The full diagnostic suite
+reported 343 passed, four AF_UNIX/forkserver failures, three existing skips,
+seven existing xfails and 87.72% coverage against the unchanged 90% requirement.
+Full qualification remains blocked; fresh hosted results are still required.
+The concurrent documentation security lock from `5abb5000` is preserved.
+
 ## Phase 0: Baseline, Isolation, and Control Architecture [checkpoint: 6df4033]
 
 - [x] Task: Establish the implementation baseline (36d0063)

@@ -20,13 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ['3.10', '3.11', '3.12']
-        exclude:
-          # Reduce matrix size: only test all Python versions on Ubuntu
-          - os: macos-latest
-            python-version: '3.10'
-          - os: windows-latest
-            python-version: '3.10'
+        python-version: ['3.14']
 
     steps:
       - uses: actions/checkout@v6
@@ -41,14 +35,14 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: uv sync --extra dev
+        run: uv sync --locked --extra dev --python ${{ matrix.python-version }}
 
       - name: Run tests
         run: |
-          uv run pytest tests/ -q --tb=short -x --cov-fail-under=90
+          uv run pytest tests/ -q --tb=short -x --cov=pymars --cov-report=term-missing --cov-report=xml --cov-fail-under=90
 
       - name: Upload coverage to Codecov
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
         uses: codecov/codecov-action@v5
         with:
           files: ./coverage.xml

@@ -155,7 +155,7 @@ def handle_missing_y(
 
     nan_mask = np.isnan(y)
     if not nan_mask.any():
-        return cast("np.ndarray", y), cast("np.ndarray", nan_mask)  # No NaNs
+        return cast("np.ndarray", y), nan_mask  # No NaNs
 
     if strategy is None:  # Determine default based on problem type
         strategy = "mean" if problem_type == "regression" else "error"
@@ -167,7 +167,7 @@ def handle_missing_y(
         # This strategy implies X also needs to be filtered.
         # The function calling this should handle that synchronization.
         # Here, we just return the filtered y and the mask of what *was* NaN.
-        return cast("np.ndarray", y[~nan_mask]), cast("np.ndarray", nan_mask)
+        return cast("np.ndarray", y[~nan_mask]), nan_mask
 
     y_processed = cast("np.ndarray", np.copy(y))
 
@@ -200,4 +200,4 @@ def handle_missing_y(
         raise ValueError(f"Unknown missing value strategy for y: {strategy}")
 
     y_processed[nan_mask] = fill_value
-    return y_processed, cast("np.ndarray", nan_mask)
+    return y_processed, nan_mask

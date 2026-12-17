@@ -1,6 +1,6 @@
 {
   "name": "mars Development",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "image": "mcr.microsoft.com/devcontainers/python:3.3.5-3.14-trixie",
   "features": {
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers-contrib/features/uv:1": {}
@@ -32,6 +32,6 @@
       }
     }
   },
-  "postCreateCommand": "uv sync --extra dev",
+  "postCreateCommand": "uv sync --locked --extra dev --python 3.14",
   "remoteUser": "vscode"
 }

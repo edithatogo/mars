@@ -37,11 +37,11 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Set up Python 3.12
-        run: uv python install 3.12
+      - name: Set up Python 3.14
+        run: uv python install 3.14
 
       - name: Install dependencies
-        run: uv sync --extra dev
+        run: uv sync --locked --extra dev --python 3.14
 
       - name: Run Bandit security scan
         run: uv run bandit -ll -r pymars -f json -o bandit-report.json

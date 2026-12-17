@@ -1,0 +1,38 @@
+name: Python lock qualification
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/python-lock.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-lock-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-lock:
+    name: Python lock coherence
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact proposed head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Install the native resolver
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.15
+          python-version: '3.14'
+          enable-cache: false
+
+      - name: Verify the committed lock matches the manifest
+        run: uv lock --check

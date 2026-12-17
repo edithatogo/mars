@@ -81,9 +81,7 @@ class ForwardPasser:
                 rss = float(np.sum(sample_weight * (y - mean_y) ** 2))
                 num_valid_rows = float(np.sum(sample_weight))
             coeffs_for_mean = (
-                cast("np.ndarray", np.array([mean_y], dtype=float))
-                if (B_matrix is not None)
-                else None
+                np.array([mean_y], dtype=float) if (B_matrix is not None) else None
             )
             return rss, coeffs_for_mean, num_valid_rows
 
@@ -199,7 +197,7 @@ class ForwardPasser:
             logger.warning(
                 "Could not calculate initial coefficients for intercept model."
             )
-            return [], cast("np.ndarray", np.array([]))
+            return [], np.array([])
 
         self.current_coefficients = coeffs
         self.current_rss = rss
@@ -360,7 +358,7 @@ class ForwardPasser:
                 self.effective_n_samples,
                 effective_params_intercept,
             )
-            return gcv_intercept, cast("np.ndarray", np.array([intercept]))
+            return gcv_intercept, np.array([intercept])
 
         assert self.X_train is not None
         assert self.y_train is not None
@@ -428,7 +426,7 @@ class ForwardPasser:
                 endspan_abs = max(0, endspan_abs)
                 if endspan_abs == 0:
                     endspan_abs = 1
-            except (ValueError, FloatingPointError):
+            except ValueError, FloatingPointError:
                 endspan_abs = 1
 
         count_parent_nonzero_for_minspan = 0.0  # Initialize for minspan calculation
@@ -456,33 +454,33 @@ class ForwardPasser:
             )
 
         if count_parent_nonzero_for_minspan == 0:
-            return cast("np.ndarray", np.array([]))
+            return np.array([])
 
         current_var_missing_mask = self.missing_mask[:, var_idx]
         truly_usable_for_knots_mask = p_parent_active & ~current_var_missing_mask
         X_values_for_knots = X_col_original_for_var[truly_usable_for_knots_mask]
 
         if X_values_for_knots.size == 0:
-            return cast("np.ndarray", np.array([]))
+            return np.array([])
 
         unique_sorted_X_active = np.unique(X_values_for_knots)
 
         num_unique_active = len(unique_sorted_X_active)
         if 2 * endspan_abs >= num_unique_active:
-            return cast("np.ndarray", np.array([]))
+            return np.array([])
 
         potential_knots_after_endspan = unique_sorted_X_active[
             endspan_abs : num_unique_active - endspan_abs
         ]
 
         if not potential_knots_after_endspan.size:
-            return cast("np.ndarray", np.array([]))
+            return np.array([])
 
         if parent_bf.is_constant() and len(potential_knots_after_endspan) > 1:
             potential_knots_after_endspan = potential_knots_after_endspan[:-1]
 
         if not potential_knots_after_endspan.size:
-            return cast("np.ndarray", np.array([]))
+            return np.array([])
 
         minspan_abs = 0  # This is the 'cooldown' count
         if self.model.minspan >= 0:
@@ -503,7 +501,7 @@ class ForwardPasser:
                 min_span_float = 0.0 if inner_term <= 0 else -np.log2(inner_term) / 2.5
                 minspan_abs = round(min_span_float)
                 minspan_abs = max(0, minspan_abs)
-            except (ValueError, FloatingPointError):
+            except ValueError, FloatingPointError:
                 minspan_abs = 1
 
         final_allowable_knots = []
@@ -514,7 +512,7 @@ class ForwardPasser:
                 continue
             final_allowable_knots.append(knot_candidate_val)
             minspan_countdown = max(0, minspan_abs - 1)
-        return cast("np.ndarray", np.array(final_allowable_knots))
+        return np.array(final_allowable_knots)
 
     def _generate_candidates(self) -> list[tuple[BasisFunction, BasisFunction | None]]:
         candidate_additions: list[tuple[BasisFunction, BasisFunction | None]] = []

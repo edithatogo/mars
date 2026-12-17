@@ -10,7 +10,7 @@ maintainers = [
     {name = "Dylan A Mordaunt", email = "dylan@mordaunt.dev"}
 ]
 license = {text = "Apache-2.0"}
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 dependencies = [
     "numpy>=1.20.0",
     "scikit-learn>=1.0.0",
@@ -31,9 +31,7 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
@@ -64,7 +62,7 @@ dev = [
     "diff-cover>=8.0.0",
     # Linting & formatting
     "ruff>=0.4.0",
-    "ty>=0.0.30",
+    "ty>=0.0.115",
     "pre-commit>=3.6.0",
     # Security
     "bandit>=1.7.10",
@@ -72,15 +70,17 @@ dev = [
     "msgpack>=1.2.0",
     "click>=8.3.3",
     "gitpython>=3.1.58",
+    "filelock>=4.3.0",
     "idna>=3.15",
-    "pillow>=12.3.0",
+    "pillow>=13.0.0",
     "pymdown-extensions>=10.21.3",
-    "tornado>=6.5.7",
+    "tornado>=6.6.2",
     "urllib3>=2.7.0",
+    "virtualenv>=21.18.1",
     # Documentation
     "mkdocs>=1.5.0",
     "mkdocs-material>=9.5.0",
-    "mkdocstrings[python]>=0.24.0",
+    "mkdocstrings[python]>=1.0.8",
     "mike>=2.0.0",
     # Release
     "python-semantic-release>=9.0.0",
@@ -113,7 +113,7 @@ version = {attr = "pymars.__version__"}
 # ============================================================
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py314"
 src = ["pymars", "tests"]
 
 [tool.ruff.lint]
@@ -229,7 +229,7 @@ line-ending = "auto"
 # ty configuration (strict mode)
 # ============================================================
 [tool.ty.environment]
-python-version = "3.9"
+python-version = "3.14"
 root = ["."]
 
 # ============================================================
@@ -327,5 +327,5 @@ timer = "perf_counter"
 
 [dependency-groups]
 dev = [
-    "ty>=0.0.30",
+    "ty>=0.0.115",
 ]

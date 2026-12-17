@@ -2,6 +2,97 @@
 
 This file records significant decisions, tool outputs, and progress during development sessions for the `pymars` library.
 
+## 2026-12-17 Hosted Coverage and Remaining Gates (PR #256, In Progress)
+
+The complete native Python 3.14.11 jobs for `9fbf39af` passed on the GitHub
+pull-request merge checkout `d814bb36`. Windows and Ubuntu each reported 394
+passed, three skipped, seven xfailed, and 90.58% coverage. macOS reported 393
+passed, four skipped, seven xfailed, and 90.30% coverage. The existing 90%
+requirement, coverage scope, fixtures, and production Python code were retained.
+These results qualify the worker/replay test repair on that published source.
+
+The same head exposed two separate remaining failures. Dependency review,
+Bandit, and pip-audit passed, while Cargo audit found three advisories in the
+locked `serde_json` 1.0.149. A native precise Cargo update advances only that
+package's version and checksum to 1.0.157. Locked Cargo metadata passes, and
+Cargo audit 0.23.0 reports zero vulnerabilities across all 77 locked
+dependencies against RustSec database `34c4348e`, with no ignored advisories.
+The existing allowed yanked-version warning for `pin-project-lite` 0.2.17 is
+retained. No new native Rust compilation or runtime-suite result is claimed
+for this lock update.
+
+The documentation build installed its frozen pnpm graph and generated pages,
+then the unchanged link validator rejected 175 destinations in 39 checked-in
+MDX files. The follow-up normalizes those destinations to existing site routes
+or verified repository files while preserving labels, prose, frontmatter,
+code blocks, the dependency graph, and validator settings. All 26 unique repository-file targets already exist on main. With exact CI
+Node 22.23.4 and pnpm 10.32.1, a frozen install and the normal documentation
+build passed: 78 pages, all internal links valid, and output/sitemap checks
+successful. The same source also passed on supported Node 24.24.0.
+
+Fresh complete hosted checks on the combined security/documentation follow-up
+remain required before integration. The track remains in progress.
+
+## 2026-12-17 Windows Coverage Follow-up (PR #256, In Progress)
+
+Hosted Windows job `153948269568` exercised commit `2da816f5` with CPython
+3.14.11. Native locked installation succeeded and all 347 application tests
+passed, with three existing skips and seven existing xfails. Coverage was
+88.16% (2,555/2,898 lines), below the required 90%; this failure is independent
+of the local executor's AF_UNIX restriction.
+
+The follow-up adds worker input/CLI contracts and public serial, empty-batch,
+unordered and optional-backend replay contracts. Numerical assertions use the
+existing checked-in portability references. Existing subprocess integration
+tests remain. Production code, golden fixtures, coverage scope and thresholds
+are unchanged. All 47 new contract cases passed on native CPython 3.14.11 with
+22 core/test dependencies constrained to the existing lock; Ruff checks and
+formatting passed. This small environment uses the source-only fallback, so no
+compiled-extension rebuild or new full-suite pass is claimed. Instrumentation
+shows 75 source lines missing in the Windows report were exercised by these new
+tests; this is not a combined full-suite coverage percentage. Fresh complete
+hosted results, including the unchanged 90% requirement, remain required before
+merge. The task and track remain in progress.
+
+## 2026-12-17 Python 3.14 Support Migration (PR #256, In Progress)
+
+The owner selected Python 3.14 as the supported qualification runtime. Package
+metadata now requires Python >=3.14, and classifiers, tool targets, CI, tox,
+tracked `.python-version`, documentation and packaging sketches agree. The
+existing open-ended version policy remains; future Python releases need their
+own qualification. The consolidated dependency-repair history is preserved,
+including the concurrent native documentation security lock and retirement of
+its temporary generator in commit `5abb5000`.
+
+Native qualification used CPython 3.14.11. Native uv lock generation and a locked
+offline synchronization passed; the Rust-backed Python extension was compiled
+and loaded. Ruff checks and formatting, strict ty checks, the two runtime/coverage
+contract tests, and the strict MkDocs build passed. An audit of all 158 exported
+locked dependencies across the available extras found no known vulnerabilities
+and skipped no dependencies. This is not a container, HPC, Astro, release, or
+three-operating-system qualification.
+
+The complete local diagnostic test run retained all tests and the 90% coverage
+requirement: 343 passed, four failed, three existing tests skipped, and seven
+existing harness contracts xfailed. All four failures occur when the Python
+3.14 forkserver tries to create an AF_UNIX socket, which this executor denies
+with `PermissionError: [Errno 1] Operation not permitted`. A separate socket
+creation probe confirmed that local capability restriction. No multiprocessing
+mode or required test was changed to work around it. Coverage was 87.72%
+(2,542 of 2,898 lines), below the required 90%; the coverage deficit has not been
+attributed entirely to the environment failures.
+
+The run also showed that `pytest.ini` shadows the coverage options declared in
+`pyproject.toml`. Both existing full-test CI commands now explicitly collect
+`pymars` coverage and emit terminal/XML reports, preserving fail-fast, the 90%
+threshold and the three-OS matrix. Python 3.14 lint/format changes preserve the
+runtime AST except for the intended private Generator return annotation.
+Independent source review cleared the support migration and that follow-up.
+
+The task and track remain in progress. Hosted checks must establish the full
+scientific/native test, coverage, documentation and security results on the
+published candidate before merge. No phase completion or release is claimed.
+
 ## Session 1: Initial Project Setup & Planning
 
 **Date:** 2023-10-27 (Placeholder Date)

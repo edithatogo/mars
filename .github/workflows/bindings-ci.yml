@@ -114,9 +114,9 @@ jobs:
 
       - run: chmod +x "$MARS_RUNTIME_BIN"
 
-      - run: uv python install 3.12
+      - run: uv python install 3.14
 
-      - run: uv sync --extra dev
+      - run: uv sync --locked --extra dev --python 3.14
 
       - name: Build and install the Python wheel
         run: |
@@ -374,9 +374,9 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
 
-      - run: uv python install 3.12
+      - run: uv python install 3.14
 
-      - run: uv sync --extra dev
+      - run: uv sync --locked --extra dev --python 3.14
 
       - name: Build and install the Python wheel
         run: |

@@ -79,7 +79,9 @@ class ClusterConfig:
 class ClusterBackend(Protocol):
     """Protocol for H4 cluster execution backends."""
 
-    name: str
+    @property
+    def name(self) -> str:
+        """Return the backend name without requiring mutable metadata."""
 
     def is_available(self) -> bool:
         """Return whether the backend is usable in the current process."""

@@ -405,7 +405,7 @@ def predict(spec_or_path: dict[str, Any] | str | Path, X: Any) -> np.ndarray:
     if rust_prediction is not None:
         return rust_prediction
     model = load_model(spec)
-    return cast("np.ndarray", model.predict(X))
+    return model.predict(X)
 
 
 def design_matrix(spec_or_path: dict[str, Any] | str | Path, X: Any) -> np.ndarray:
@@ -682,14 +682,11 @@ def _predict_with_rust(spec: dict[str, Any], X: Any) -> np.ndarray | None:
         return None
     try:
         rows = _coerce_rows_for_rust(X)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
-    return cast(
-        "np.ndarray",
-        np.asarray(
-            _rust_backend.predict_json(spec_to_json(spec), rows),
-            dtype=float,
-        ),
+    return np.asarray(
+        _rust_backend.predict_json(spec_to_json(spec), rows),
+        dtype=float,
     )
 
 
@@ -703,14 +700,11 @@ def _design_matrix_with_rust(spec: dict[str, Any], X: Any) -> np.ndarray | None:
         return None
     try:
         rows = _coerce_rows_for_rust(X)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
-    return cast(
-        "np.ndarray",
-        np.asarray(
-            _rust_backend.design_matrix_json(spec_to_json(spec), rows),
-            dtype=float,
-        ),
+    return np.asarray(
+        _rust_backend.design_matrix_json(spec_to_json(spec), rows),
+        dtype=float,
     )
 
 
@@ -739,7 +733,7 @@ def _spec_is_rust_runtime_compatible(spec: dict[str, Any]) -> bool:
             return False
         if kind == "categorical":
             category = term.get("category")
-            if not isinstance(category, (int, float, bool)):
+            if not isinstance(category, int | float | bool):
                 return False
 
     return True
