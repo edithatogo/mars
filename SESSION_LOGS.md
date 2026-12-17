@@ -2,6 +2,27 @@
 
 This file records significant decisions, tool outputs, and progress during development sessions for the `pymars` library.
 
+## 2026-12-17 Windows Coverage Follow-up (PR #256, In Progress)
+
+Hosted Windows job `153948269568` exercised commit `2da816f5` with CPython
+3.14.11. Native locked installation succeeded and all 347 application tests
+passed, with three existing skips and seven existing xfails. Coverage was
+88.16% (2,555/2,898 lines), below the required 90%; this failure is independent
+of the local executor's AF_UNIX restriction.
+
+The follow-up adds worker input/CLI contracts and public serial, empty-batch,
+unordered and optional-backend replay contracts. Numerical assertions use the
+existing checked-in portability references. Existing subprocess integration
+tests remain. Production code, golden fixtures, coverage scope and thresholds
+are unchanged. All 47 new contract cases passed on native CPython 3.14.11 with
+22 core/test dependencies constrained to the existing lock; Ruff checks and
+formatting passed. This small environment uses the source-only fallback, so no
+compiled-extension rebuild or new full-suite pass is claimed. Instrumentation
+shows 75 source lines missing in the Windows report were exercised by these new
+tests; this is not a combined full-suite coverage percentage. Fresh complete
+hosted results, including the unchanged 90% requirement, remain required before
+merge. The task and track remain in progress.
+
 ## 2026-12-17 Python 3.14 Support Migration (PR #256, In Progress)
 
 The owner selected Python 3.14 as the supported qualification runtime. Package

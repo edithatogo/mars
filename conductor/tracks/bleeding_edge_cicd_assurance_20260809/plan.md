@@ -9,6 +9,10 @@
 - [~] Regenerate the native uv lock and execute real Python 3.14 installation,
   test, coverage, type, lint, and affected packaging checks.
 - [ ] Obtain fresh hosted checks on the final head before integration.
+- [~] Close the confirmed Windows coverage gap with worker protocol and public
+  replay edge-case tests, preserving production behavior and the 90% threshold.
+  - Targeted CPython 3.14.11 qualification: 47 new contract cases passed;
+    full current-head hosted coverage qualification is still pending.
 
 The earlier proposed Python 3.11 floor is superseded by the owner's explicit
 Python 3.14 direction. Existing coverage and security requirements remain in
