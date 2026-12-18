@@ -172,7 +172,7 @@ jobs:
 
       - run: chmod +x "$MARS_RUNTIME_BIN"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 
