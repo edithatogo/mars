@@ -3,5 +3,34 @@
   "type": "chore",
   "status": "in_progress",
   "created_at": "2026-08-09T23:55:00+10:00",
-  "updated_at": "2026-12-17T10:34:08+10:00"
+  "updated_at": "2026-12-18T20:57:26+10:00",
+  "codecov_publication": {
+    "status": "in_progress",
+    "base_commit": "0e9aeb45fd130e006d5dcf6429673ca73afc3e49",
+    "boundary_tests": {
+      "passed": 51,
+      "runtime": "CPython 3.14.11",
+      "coverage_version": "7.13.5",
+      "measurement_scope": "synthetic publication helper only",
+      "statements": 206,
+      "covered_statements": 189,
+      "branch_edges": 92,
+      "covered_branch_edges": 75,
+      "combined_percent": 88.59060402684564
+    },
+    "native_application_gate": {
+      "result": "failed_incomplete",
+      "passed": 72,
+      "failed": 1,
+      "xfailed": 7,
+      "failure": "existing multiprocessing forkserver AF_UNIX socket denied with EPERM",
+      "coverage_report_produced": false,
+      "runtime_mode_or_gate_changed": false
+    },
+    "native_locks_unchanged": true,
+    "hosted_matrix": "pending",
+    "provider_oidc_qualification": "pending",
+    "receiving_main_qualification": "pending",
+    "task_or_track_completion_claimed": false
+  }
 }

@@ -1,5 +1,50 @@
 # Implementation Plan
 
+## Source-bound Codecov publication — 2026-12-18
+
+- [~] Replace the observed non-OIDC upload with one isolated OIDC publisher,
+  preserving the native three-OS Python 3.14 matrix, locked dependencies,
+  application source scope, line-only measurement and 90% test gate.
+- [~] Establish failing synthetic regressions, then validate fresh native
+  coverage JSON against its database, complete tracked `pymars` source and exact
+  Git blob bytes before creating a data-only report artifact.
+- [~] Verify the exact artifact, report digests and tested workflow identity in
+  the publisher without checking out or executing consumer code.
+- [~] Record feasible local gates, independent source review, hosted matrix and
+  provider processing, and receiving-main evidence before closing this task.
+
+This bounded publication work does not implement the absent `tools/assurance.py`
+harness or complete the broader assurance track. The existing source, native
+model, binding, security and Code Quality gates remain in force. Existing main
+`0e9aeb45` has real native coverage and a processed provider report, but its
+uploader logs explicitly show OIDC disabled; that historical receipt is retained
+as a qualification hold rather than proof of this new boundary.
+
+Local qualification used the unchanged locked graph on native CPython 3.14.11
+with coverage 7.13.5. The initial 25 regressions failed before implementation;
+the Windows-path representation regression then failed on the earlier helper.
+All 51 final boundary cases pass, including actual artifact verification and
+the native database/source binding. Helper-only measurement covers 189 of 206
+statements and 75 of 92 branch edges (88.59% combined). This separate synthetic
+measurement does not replace or lower the application's 90% requirement.
+
+The exact full application command stopped at its existing fail-fast boundary:
+72 passed, one failed and seven existing harness contracts xfailed. The failure
+is `test_cpu_cluster_backend_reuses_partitioned_replay`, where the native
+forkserver's AF_UNIX socket is denied with `PermissionError: [Errno 1]`.
+No application coverage database or XML report was produced by that failed run.
+No multiprocessing mode, required test, source scope or threshold was changed.
+
+Locked installation and native package build, release alignment, all eight
+declared Code Quality pre-commit hooks, Ruff checks/formatting, strict ty checks,
+strict MkDocs, the existing Bandit command and pip-audit passed. The dependency
+audit reports 154 records with no vulnerabilities or skipped dependencies.
+Independent review of the frozen workflow, helper and tests found no source
+issues. Final candidate review and actual supported hosted matrix, remaining
+security/binding checks, OIDC/provider processing and receiving-main evidence
+remain pending. This is an in-progress candidate for draft hosted qualification;
+no task, phase, track, scientific/native-model or estate acceptance is claimed.
+
 ## PR #256 runtime support maintenance — 2026-12-17
 
 - [~] Apply the owner's Python 3.14 support decision to the current consolidated

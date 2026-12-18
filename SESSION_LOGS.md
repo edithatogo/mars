@@ -2,6 +2,57 @@
 
 This file records significant decisions, tool outputs, and progress during development sessions for the `pymars` library.
 
+## 2026-12-18 Source-bound Codecov Publication (In Progress)
+
+Current main `0e9aeb45` already has genuine native coverage and a processed
+provider report, but its actual uploader log shows OIDC disabled. The bounded
+repair preserves that historical evidence and replaces the upload boundary.
+It retains the exact three-OS Python 3.14 native test command, line-only `pymars`
+scope, 90% requirement, locks, model fixtures, binding/security checks and
+application source.
+
+Only the successful Ubuntu producer creates a publication artifact. The helper
+checks fresh native coverage JSON against the actual coverage database, the
+complete tracked source inventory and native Git blob bytes, then reconstructs
+a minimal report with full paths and numeric line states. The separate publisher
+waits for the entire matrix and verifies the exact artifact ID, report/receipt
+digests, tested commit and workflow run/attempt. It performs no checkout,
+dependency installation or consumer execution. A pinned Codecov action and CLI
+use OIDC, one explicit report path and a distinct empty enumeration directory;
+automatic search, file fixes and plugins are disabled. Fork pull requests retain
+native testing without this publisher's identity permission.
+
+The initial 25 tests failed before implementation. A further Windows-form path
+regression failed against the earlier reader; strict canonicalization now passes
+that case while rejecting ambiguous aliases and unsafe paths. All 51 final
+boundary tests pass on native CPython 3.14.11/coverage 7.13.5, including the actual
+artifact-only verifier. These synthetic helper tests measure 189 of 206
+statements and 75 of 92 branch edges (88.59% combined); they do not establish
+application or Windows-hosted coverage. Independent source review found no
+issues in the exact tested workflow, helper and test bytes.
+
+The unchanged locked installation and native package build passed. Release
+alignment, all eight declared Code Quality pre-commit hooks, Ruff checks and
+formatting, strict ty checks, strict MkDocs, the existing Bandit command and
+pip-audit passed. The Python dependency audit checked 154 records with zero
+vulnerabilities and no skipped dependencies. Existing low-severity Bandit
+metrics remain visible under the unchanged command's reporting threshold.
+
+The full native application command failed after 72 passed and seven existing
+xfails, at `test_cpu_cluster_backend_reuses_partitioned_replay`: the Python 3.14
+forkserver could not create its AF_UNIX socket (`PermissionError: [Errno 1]`).
+The existing `-x` option stopped the run, and no application coverage database or
+XML report was produced. This is a failed/incomplete native gate, with no full
+coverage percentage or operating-system qualification claimed. No runtime mode,
+test, floor, hook, lock or admission rule was weakened.
+
+The task and broader assurance track remain in progress. Draft publication is
+for supported hosted qualification; all applicable hosted checks, actual OIDC
+upload/provider processing, final source review and receiving-main verification
+remain required before acceptance. The absent broader assurance launcher is
+not implemented by this change. No scientific, clinical, release or deployment
+claim follows from this publication work.
+
 ## 2026-12-17 Hosted Coverage and Remaining Gates (PR #256, In Progress)
 
 The complete native Python 3.14.11 jobs for `9fbf39af` passed on the GitHub

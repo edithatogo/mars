@@ -16,6 +16,11 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    outputs:
+      artifact-id: ${{ steps.publication-artifact.outputs.artifact-id }}
+      source-sha: ${{ steps.qualified-report.outputs.source-sha }}
+      report-sha256: ${{ steps.qualified-report.outputs.report-sha256 }}
+      receipt-sha256: ${{ steps.qualified-report.outputs.receipt-sha256 }}
     strategy:
       fail-fast: false
       matrix:
@@ -23,10 +28,12 @@ jobs:
         python-version: ['3.14']
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, observed native main
+        with:
+          ref: ${{ github.sha }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4, observed native main
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
@@ -41,10 +48,199 @@ jobs:
         run: |
           uv run pytest tests/ -q --tb=short -x --cov=pymars --cov-report=term-missing --cov-report=xml --cov-fail-under=90
 
-      - name: Upload coverage to Codecov
+      - name: Validate native coverage against the tested source
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
-        uses: codecov/codecov-action@v5
+        id: qualified-report
+        shell: bash
+        env:
+          REPORT_DIRECTORY: ${{ runner.temp }}/mars-source-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          source_sha=$(git rev-parse HEAD)
+          uv run --no-sync python -m coverage json -o "$RUNNER_TEMP/mars-native-coverage.json"
+          uv run --no-sync python -m tools.prepare_codecov_report --input "$RUNNER_TEMP/mars-native-coverage.json" --source-sha "$source_sha" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --output "$REPORT_DIRECTORY"
+          python3 - <<'PYCODE'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          directory = Path(os.environ["REPORT_DIRECTORY"])
+          receipt_bytes = (directory / "receipt.json").read_bytes()
+          receipt = json.loads(receipt_bytes)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"source-sha={receipt['source_sha']}\n")
+              output.write(f"report-sha256={receipt['report']['sha256']}\n")
+              output.write(f"receipt-sha256={hashlib.sha256(receipt_bytes).hexdigest()}\n")
+              output.write(f"directory={directory}\n")
+          PYCODE
+
+      - name: Retain the exact verified publication artifact
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        id: publication-artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          files: ./coverage.xml
-          fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
+          name: mars-verified-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.qualified-report.outputs.directory }}
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-coverage:
+    name: Publish verified MARS coverage
+    needs: [test]
+    if: ${{ github.event_name != 'pull_request' || (github.event.pull_request.head.repo.fork == false && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.test.outputs.artifact-id }}
+          path: ${{ runner.temp }}/mars-received-coverage
+          digest-mismatch: error
+      - name: Verify the data-only publication artifact
+        id: verified
+        shell: bash
+        env:
+          ARTIFACT_DIRECTORY: ${{ runner.temp }}/mars-received-coverage
+          EMPTY_WORKING_DIRECTORY: ${{ runner.temp }}/mars-empty-publisher
+          EXPECTED_SOURCE_SHA: ${{ needs.test.outputs.source-sha }}
+          EXPECTED_REPORT_SHA256: ${{ needs.test.outputs.report-sha256 }}
+          EXPECTED_RECEIPT_SHA256: ${{ needs.test.outputs.receipt-sha256 }}
+        run: |
+          python3 - <<'PYCODE'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path, PurePosixPath
+          from xml.etree import ElementTree
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def integer(value):
+              require(type(value) is int and 0 <= value <= 2**63 - 1, "invalid receipt counter")
+              return value
+
+          def xml_integer(value):
+              require(isinstance(value, str) and re.fullmatch(r"0|[1-9][0-9]*", value), "invalid XML counter")
+              return integer(int(value))
+
+          def pairs(items):
+              result = {}
+              for key, value in items:
+                  require(key not in result, "duplicate receipt key")
+                  result[key] = value
+              return result
+
+          def digest(value):
+              return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
+
+          directory = Path(os.environ["ARTIFACT_DIRECTORY"])
+          require(directory.is_dir() and not directory.is_symlink(), "invalid artifact directory")
+          require({p.name for p in directory.iterdir()} == {"coverage.xml", "receipt.json"}, "unexpected artifact files")
+          for path in directory.iterdir():
+              require(path.is_file() and not path.is_symlink(), "artifact files must be regular")
+          report_path = directory / "coverage.xml"
+          receipt_path = directory / "receipt.json"
+          require(0 < report_path.stat().st_size <= 32 * 1024 * 1024, "invalid report size")
+          require(0 < receipt_path.stat().st_size <= 1024 * 1024, "invalid receipt size")
+          report = report_path.read_bytes()
+          receipt_bytes = receipt_path.read_bytes()
+          report_digest = os.environ["EXPECTED_REPORT_SHA256"]
+          receipt_digest = os.environ["EXPECTED_RECEIPT_SHA256"]
+          require(digest(report_digest) and hashlib.sha256(report).hexdigest() == report_digest, "report digest mismatch")
+          require(digest(receipt_digest) and hashlib.sha256(receipt_bytes).hexdigest() == receipt_digest, "receipt digest mismatch")
+          receipt = json.loads(receipt_bytes, object_pairs_hook=pairs)
+          require(isinstance(receipt, dict) and type(receipt.get("schema_version")) is int and receipt["schema_version"] == 1, "invalid receipt schema")
+          source_sha = os.environ["EXPECTED_SOURCE_SHA"]
+          require(re.fullmatch(r"[0-9a-f]{40}", source_sha), "invalid expected source revision")
+          require(source_sha == os.environ["GITHUB_SHA"] == receipt.get("source_sha"), "wrong tested source revision")
+          for name, variable in (("workflow_run_id", "GITHUB_RUN_ID"), ("workflow_run_attempt", "GITHUB_RUN_ATTEMPT")):
+              expected = os.environ[variable]
+              require(re.fullmatch(r"[1-9][0-9]*", expected) and receipt.get(name) == expected, "wrong workflow run or attempt")
+          require(receipt.get("measurement") == "native_pymars_line_coverage", "wrong measurement profile")
+          require(isinstance(receipt.get("source_tree"), str) and re.fullmatch(r"[0-9a-f]{40}", receipt["source_tree"]), "invalid source tree")
+          for key in ("database_sha256", "native_xml_sha256", "native_json_sha256"):
+              require(digest(receipt.get(key)), "invalid native measurement identity")
+          for key in ("configuration", "lock"):
+              entry = receipt.get(key)
+              require(isinstance(entry, dict) and digest(entry.get("sha256")), "invalid configuration identity")
+              require(isinstance(entry.get("git_blob_sha"), str) and re.fullmatch(r"[0-9a-f]{40}", entry["git_blob_sha"]), "invalid configuration blob")
+          declared = receipt.get("report")
+          require(isinstance(declared, dict) and declared.get("file") == "coverage.xml", "wrong report file")
+          require(declared.get("sha256") == report_digest and integer(declared.get("bytes")) == len(report), "wrong report identity")
+          sources = receipt.get("source_files")
+          require(isinstance(sources, list) and sources, "empty source inventory")
+          inventory = {}
+          for item in sources:
+              require(isinstance(item, dict), "invalid source entry")
+              name = item.get("path")
+              require(isinstance(name, str) and name.startswith("pymars/") and name.endswith(".py"), "out-of-scope source")
+              path = PurePosixPath(name)
+              require(not path.is_absolute() and ".." not in path.parts and str(path) == name and "\\" not in name, "invalid source path")
+              require(name not in inventory and digest(item.get("sha256")), "invalid or duplicate source")
+              require(isinstance(item.get("git_blob_sha"), str) and re.fullmatch(r"[0-9a-f]{40}", item["git_blob_sha"]), "invalid source blob")
+              require(integer(item.get("executable_lines")) <= integer(item.get("source_lines")), "invalid source counts")
+              inventory[name] = item
+          require(b"<!DOCTYPE" not in report.upper() and b"<!ENTITY" not in report.upper(), "XML declarations are forbidden")
+          root = ElementTree.fromstring(report)
+          require(root.tag == "coverage" and [item.tag for item in root] == ["sources", "packages"], "invalid report structure")
+          require([item.text for item in root.findall("./sources/source")] == ["."], "wrong report source root")
+          require(root.get("version") == receipt.get("coverage_version"), "wrong coverage version")
+          packages = root.find("packages")
+          require(len(packages) == 1 and packages[0].tag == "package" and [item.tag for item in packages[0]] == ["classes"], "invalid report package")
+          observed = set()
+          counts = {"files": 0, "num_statements": 0, "covered_lines": 0, "num_branches": 0, "covered_branches": 0}
+          for element in packages[0][0]:
+              name = element.get("filename")
+              require(element.tag == "class" and name in inventory and name not in observed, "unexpected reported source")
+              require([item.tag for item in element] == ["lines"], "invalid reported source structure")
+              observed.add(name)
+              numbers = set()
+              for line in element[0]:
+                  require(line.tag == "line" and not list(line) and set(line.attrib) == {"number", "hits"}, "unexpected line or branch payload")
+                  number = xml_integer(line.get("number"))
+                  hits = xml_integer(line.get("hits"))
+                  require(0 < number <= inventory[name]["source_lines"] and number not in numbers and hits <= 1, "invalid measured line")
+                  numbers.add(number)
+                  counts["num_statements"] += 1
+                  counts["covered_lines"] += hits
+              require(len(numbers) == inventory[name]["executable_lines"], "source line count mismatch")
+              counts["files"] += 1
+          require(observed == set(inventory), "incomplete source report")
+          totals = receipt.get("totals")
+          require(isinstance(totals, dict), "invalid totals")
+          for key, value in counts.items():
+              require(integer(totals.get(key)) == value, "total counter mismatch")
+          require(counts["num_statements"] > 0 and counts["covered_lines"] > 0, "empty executed report")
+          require(xml_integer(root.get("lines-valid")) == counts["num_statements"] and xml_integer(root.get("lines-covered")) == counts["covered_lines"], "XML line total mismatch")
+          require(xml_integer(root.get("branches-valid")) == xml_integer(root.get("branches-covered")) == 0, "unexpected branch total")
+          empty = Path(os.environ["EMPTY_WORKING_DIRECTORY"])
+          require(not empty.exists() and not empty.is_symlink() and not empty.resolve().is_relative_to(directory.resolve()), "invalid empty publisher directory")
+          empty.mkdir()
+          print(json.dumps(counts))
+          PYCODE
+      - name: Upload the verified source report with OIDC
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: ${{ runner.temp }}/mars-received-coverage/coverage.xml
+          working-directory: ${{ runner.temp }}/mars-empty-publisher
+          root_dir: ${{ runner.temp }}/mars-empty-publisher
+          use_oidc: true
+          fail_ci_if_error: true
+          version: v11.3.2
+          disable_search: true
+          disable_file_fixes: true
+          disable_safe_directory: true
+          disable_telem: true
+          plugins: noop
+          cleanup: true
+          override_commit: ${{ needs.test.outputs.source-sha }}
+          override_branch: ${{ github.head_ref || github.ref_name }}
+          override_pr: ${{ github.event.pull_request.number || '' }}
+          slug: ${{ github.repository }}
