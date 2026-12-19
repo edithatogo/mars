@@ -144,3 +144,5 @@ tests/**/*.pyc
 
 # Comparison result artifacts
 comparison_results/*.json
+docs/astro-site/node_modules/
+docs/astro-site/dist/
