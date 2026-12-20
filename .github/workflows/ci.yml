@@ -225,3 +225,22 @@ jobs:
           empty.mkdir()
           print(json.dumps(counts))
           PYCODE
+      - name: Upload the verified source report with OIDC
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: ${{ runner.temp }}/mars-received-coverage/coverage.xml
+          working-directory: ${{ runner.temp }}/mars-empty-publisher
+          root_dir: ${{ runner.temp }}/mars-empty-publisher
+          use_oidc: true
+          fail_ci_if_error: true
+          version: v11.3.2
+          disable_search: true
+          disable_file_fixes: true
+          disable_safe_directory: true
+          disable_telem: true
+          plugins: noop
+          cleanup: true
+          override_commit: ${{ needs.test.outputs.source-sha }}
+          override_branch: ${{ github.head_ref || github.ref_name }}
+          override_pr: ${{ github.event.pull_request.number || '' }}
+          slug: ${{ github.repository }}
