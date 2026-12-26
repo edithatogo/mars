@@ -3,12 +3,29 @@
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING
+from pathlib import Path
 
-from tools.validate_ci_policy import PolicyViolation, validate_repository
+from tools.validate_ci_policy import (
+    FULL_SHA,
+    SHA_PIN,
+    PolicyViolation,
+    validate_repository,
+)
 
-if TYPE_CHECKING:
-    from pathlib import Path
+
+def test_weekly_privacy_check_keeps_complete_history_and_reviewed_action() -> None:
+    """Keep the full-history check available across future action upgrades."""
+    path = Path(__file__).resolve().parents[1] / ".github/workflows/privacy-secrets.yml"
+    text = path.read_text(encoding="utf-8")
+    assert "schedule:" in text and "workflow_dispatch:" in text
+    assert "fetch-depth: 0" in text and "persist-credentials: false" in text
+    assert "contents: read" in text and "contents: write" not in text
+    assert "profile: ${{ inputs.profile || 'repository' }}" in text
+    pins = dict(SHA_PIN.findall(text))
+    pin = pins["edithatogo/repository-standards/.github/actions/privacy-secrets"]
+    assert FULL_SHA.fullmatch(pin)
+    # The former pin did not recognize the reviewed numeric examples.
+    assert pin != "985503bc8eae58e7d6ef36a6e5427d0077e0193c"
 
 
 def _write(path: Path, content: str) -> None:
