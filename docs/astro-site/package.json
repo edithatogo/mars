@@ -25,7 +25,9 @@
       "css-what": "8.1.0",
       "js-yaml": "4.3.3",
       "i18next": "26.7.2",
-      "postcss-selector-parser": "6.1.6"
+      "postcss-selector-parser": "6.1.6",
+      "domutils": ">=4.1.0",
+      "parse5": ">=8.1.1"
     }
   }
 }
