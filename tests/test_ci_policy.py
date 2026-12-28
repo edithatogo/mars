@@ -135,6 +135,25 @@ def test_minimal_hardened_repository_passes(tmp_path: Path) -> None:
     assert validate_repository(tmp_path) == []
 
 
+def test_only_runner_jobs_need_timeout_minutes(tmp_path: Path) -> None:
+    """A reusable workflow owns its timeouts. Step actions still need a bounded job."""
+    _minimal_repository(tmp_path)
+    workflow = tmp_path / ".github" / "workflows" / "ci.yml"
+    text = workflow.read_text(encoding="utf-8")
+    call = "owner/repo/.github/workflows/check.yml@" + "a" * 40
+    workflow.write_text(text + f"  delegate:\n    uses: {call}\n", encoding="utf-8")
+    assert not validate_repository(tmp_path)
+
+    text = workflow.read_text(encoding="utf-8").replace("    timeout-minutes: 20\n", "")
+    workflow.write_text(text, encoding="utf-8")
+    timeouts = [
+        issue.message
+        for issue in validate_repository(tmp_path)
+        if issue.code == "job-timeout-missing"
+    ]
+    assert timeouts == ["Job test has no explicit timeout-minutes"]
+
+
 def test_mutable_actions_missing_timeout_and_merge_group_are_rejected(
     tmp_path: Path,
 ) -> None:
