@@ -1,5 +1,12 @@
 # Implementation Plan
 
+## Weekly privacy checks, 26 December 2026
+
+- [~] Replace the former shared action and check the full history locally.
+  Keep the repository profile, read-only permissions, merge queue and schedule.
+  Compare the existing CI policy report before and after the change.
+- [ ] Verify both the receiving push and a full run on the same commit.
+
 ## Source-bound Codecov publication — 2026-12-18
 
 - [~] Replace the observed non-OIDC upload with one isolated OIDC publisher,
