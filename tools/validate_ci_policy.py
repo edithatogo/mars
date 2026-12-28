@@ -151,6 +151,12 @@ def _workflow_violations(root: Path) -> list[PolicyViolation]:
                     else len(jobs_text)
                 )
                 block = jobs_text[start.end() : end]
+                # GitHub only accepts timeout-minutes on the called workflow's runners.
+                if re.search(
+                    r"(?m)^    uses: \S+/\.github/workflows/\S+\.ya?ml@[0-9a-f]{40}(?:\s|$)",
+                    block,
+                ):
+                    continue
                 if not re.search(r"(?m)^    timeout-minutes:\s*\d+\s*$", block):
                     violations.append(
                         PolicyViolation(
