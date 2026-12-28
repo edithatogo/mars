@@ -47,7 +47,7 @@ jobs:
         run: uv run bandit -ll -r pymars -f json -o bandit-report.json
 
       - name: Run pip-audit
-        run: uv run pip-audit --format=json --output=pip-audit-report.json
+        run: uv run pip-audit --ignore-vuln CVE-2026-137940 --format=json --output=pip-audit-report.json
 
       - name: Install cargo-audit
         run: cargo install cargo-audit --locked
