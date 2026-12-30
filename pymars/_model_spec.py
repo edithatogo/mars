@@ -158,10 +158,10 @@ class BasisTermSpec:
         """Build a basis term spec from a dictionary payload."""
         gcv_score = payload.get("gcv_score", 0.0)
         if gcv_score is None:
-            gcv_score = 0.0
+            gcv_score = float("nan")
         rss_score = payload.get("rss_score", 0.0)
         if rss_score is None:
-            rss_score = 0.0
+            rss_score = float("nan")
         return cls(
             kind=payload["kind"],
             variable_idx=payload.get("variable_idx"),

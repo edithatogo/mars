@@ -1,5 +1,20 @@
 # Plan
 
+## Digital Equity Track 20 portable score continuity — 30 December 2026
+
+- [~] Preserve explicit null basis scores through import and export, including
+  interaction parents. Keep numeric zero, predictive coefficients, model
+  version and existing minimal-specification defaults intact.
+- [ ] Receive focused regression and independent polynomial comparison results
+  on the exact reviewed upstream candidate. Keep Python source checks separate
+  from the compiled provider and downstream Stage A acceptance.
+- [ ] Independent agent-panel review and protected receiving, then hand the
+  immutable upstream revision to Digital Equity before consumer migration.
+
+This bounded compatibility correction leaves the broader track tasks below
+open. Revert the importer, focused tests and contract note together to restore
+the prior behavior; consumer pins remain unchanged until separately qualified.
+
 - [ ] Reconcile current source, active ownership and reusable evidence.
 - [ ] Separate optional PyO3 binding from the native replay and training library.
 - [ ] Qualify Python 3.15.1 packaging and supported consumer adapters.
