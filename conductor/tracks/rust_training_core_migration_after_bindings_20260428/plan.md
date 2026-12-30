@@ -23,3 +23,10 @@
     - [x] Add pruning/GCV parity fixtures
     - [x] Preserve sample-weight behavior
 - [x] Task: Conductor - Automated Review and Checkpoint 'Phase 2: Forward and Pruning Migration' (Protocol in workflow.md)
+
+## Bounded raw-fit contract follow-up (2026-12-30)
+
+- [x] Add independent analytic/rational controls for the existing native CLI fit path and preserve the received-artifact results.
+- [x] Verify that fitted artifacts retain the complete training feature schema, including constant fits and unused trailing features.
+- [x] Record exact native execution identities, unresolved method differences, and the application cutover boundary in [the additive receipt](./native-fit-contract-20261230.json).
+- [ ] Complete independent review and protected receiving of this bounded follow-up. Compiled `Earth.fit` training parity remains unsupported.

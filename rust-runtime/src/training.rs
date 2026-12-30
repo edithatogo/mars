@@ -3,7 +3,7 @@ use serde::Deserialize;
 use crate::errors::{MarsError, MarsResult};
 use crate::model_spec::{BasisTermSpec, FeatureSchema, ModelSpec};
 use crate::observability;
-use crate::runtime::evaluate_basis;
+use crate::runtime::{evaluate_basis, validate_model_spec};
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct TrainingParams {
@@ -96,6 +96,14 @@ pub fn fit_least_squares(
         if weights.len() != y.len() {
             return Err(MarsError::MalformedArtifact(
                 "sample_weight length must match y length".to_string(),
+            ));
+        }
+        if weights
+            .iter()
+            .any(|weight| !weight.is_finite() || *weight < 0.0)
+        {
+            return Err(MarsError::MalformedArtifact(
+                "sample_weight values must be finite and non-negative".to_string(),
             ));
         }
     }
@@ -537,11 +545,13 @@ pub fn fit_model(request: &TrainingRequest) -> MarsResult<ModelSpec> {
         &forward.coefficients,
         &request.params,
     )?;
-    Ok(model_spec_from_terms(
-        &pruned.basis_terms,
-        &pruned.coefficients,
-        &request.params,
-    ))
+    let mut spec =
+        model_spec_from_terms(&pruned.basis_terms, &pruned.coefficients, &request.params);
+    // Selection may retain no term for an input feature. Replay still consumes
+    // the complete training row, including constant fits and unused columns.
+    spec.feature_schema.n_features = Some(request.x.first().map_or(0, Vec::len));
+    validate_model_spec(&spec)?;
+    Ok(spec)
 }
 
 fn validate_xy(x: &[Vec<f64>], y: &[f64], sample_weight: Option<&[f64]>) -> MarsResult<()> {
