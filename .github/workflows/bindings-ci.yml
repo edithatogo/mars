@@ -38,7 +38,7 @@ jobs:
         working-directory: rust-runtime
 
       - name: Run Rust targeted tests
-        run: cargo test --test fixture_tests --test foreign_tests --test training_fixture_tests
+        run: cargo test --test fixture_tests --test foreign_tests --test training_fixture_tests --test training_contract_tests
         working-directory: rust-runtime
 
       - name: Run Rust package check
@@ -81,7 +81,7 @@ jobs:
         working-directory: rust-runtime
 
       - name: Run Rust targeted tests
-        run: cargo test --test fixture_tests --test foreign_tests --test training_fixture_tests
+        run: cargo test --test fixture_tests --test foreign_tests --test training_fixture_tests --test training_contract_tests
         working-directory: rust-runtime
 
       - name: Run Rust package check
@@ -140,7 +140,16 @@ jobs:
           np.testing.assert_allclose(predictions, np.array([1.0, 3.0, 5.0]), atol=1e-12)
           PY
 
-      - run: uv run pytest -q tests/test_binding_conformance.py tests/test_model_spec.py
+      - run: uv run pytest -q tests/test_binding_conformance.py tests/test_model_spec.py tests/test_native_training_contract.py --basetemp .ci-artifacts/native-training-contract
+
+      - name: Retain native fit calls and numerical comparisons
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mars-native-training-contract
+          path: .ci-artifacts/native-training-contract
+          if-no-files-found: error
+          retention-days: 7
 
   go:
     runs-on: ubuntu-latest

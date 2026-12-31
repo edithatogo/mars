@@ -1,0 +1,408 @@
+{
+  "schema_version": "mars.bounded-native-fit-receipt.v1",
+  "date": "2026-12-30",
+  "repository": "edithatogo/mars",
+  "baseline_revision": "53c8a6aa0655a2a5410e9e343a621964efd5737a",
+  "baseline_tree": "391f9fe7aac74f97d208bff7081baebe651f2702",
+  "ownership_check": {
+    "owner": "edithatogo",
+    "open_pull_requests_before_edits": [],
+    "DE_source_edits": false,
+    "scope": "Existing Rust training track; raw input/output boundary, focused controls and existing CI inventories only."
+  },
+  "status": "implemented_and_locally_tested; independent review, hosted qualification and protected receiving remain required",
+  "corrections": [
+    "fit_model retains full training-row feature width, including constant fits and unused trailing columns, and validates the emitted ModelSpec.",
+    "Least-squares refuses nonfinite or negative individual weights, matching the existing Python input contract. Existing all-zero and length-mismatch refusals remain."
+  ],
+  "unchanged": [
+    "Forward candidate generation, stopping, pruning, GCV and coefficient algorithms.",
+    "Compiled Python Earth.fit training parity remains unsupported; no support flag change.",
+    "All historical training/control fixtures, locks and package versions.",
+    "Digital Equity production source, provider pin and shared registers."
+  ],
+  "candidate_source_sha256": {
+    "rust-runtime/src/training.rs": "0a47d611beded5fae55f44f1bc6d008f13eb02a43c8c208103f4bd17856a4340",
+    "rust-runtime/tests/training_contract_tests.rs": "c37565f8c7e6876852b67ca2bf4ec54324f9ff9aedc801af5a682b1ce1773217",
+    "tests/test_native_training_contract.py": "48240a5b189548495b8afa7f4b65abd91ff785ad85fbb6819bf1278326f96bad",
+    "tests/fixtures/training_native_contract_v1.json": "3d738a8a4810219789a9fe74268913d51d573a694794ed356d1354a6591bf8b6",
+    ".github/workflows/bindings-ci.yml": "9a47e6f9d47686afb65c80a68a3edcfdc1bbb9b71c57e7748d7b4a03fbaccdc1"
+  },
+  "native_runtime": {
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "build_pyo3_python": "3.14.10",
+    "pytest_driver_python": "3.15.1",
+    "pytest": "9.2.0",
+    "native_provider": "Rust CLI; Python pytest is a subprocess driver, not the fitted provider"
+  },
+  "native_binary_sha256": "e91cca34e3307a1500a9c06066c40c208ad63481b601766d6cb89b5844fb9c43",
+  "native_core_build_inputs_sha256": "73462e037724b8aa3605909e8b0909482b20a44da5d450ab55cfb8007afb8bb9",
+  "rust_lock_sha256": "e51df0ffc5f3432c653ccfcb1954d08bbb37a9e3ffa258f76f5497e1859fc4dc",
+  "qualification": {
+    "actual_native_invocations": {
+      "fit": 16,
+      "validate": 11,
+      "predict": 11
+    },
+    "successful_fit_invocations": 11,
+    "refused_fit_invocations": 5,
+    "compiled_Earth_fit_calls": 0,
+    "prediction_count": 829,
+    "held_out_predictions": 434,
+    "max_absolute_error": 1.7763568394002505e-15,
+    "fixture_sha256": "3d738a8a4810219789a9fe74268913d51d573a694794ed356d1354a6591bf8b6",
+    "test_source_sha256": "48240a5b189548495b8afa7f4b65abd91ff785ad85fbb6819bf1278326f96bad"
+  },
+  "numerical_controls": [
+    {
+      "case": "affine_small_slope",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 0.0,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    },
+    {
+      "case": "hinge_left",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 1.7763568394002505e-15,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    },
+    {
+      "case": "weighted_noisy_affine",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 1.7763568394002505e-15,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    },
+    {
+      "case": "constant_preserves_feature_schema",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 0.0,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 1,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    },
+    {
+      "case": "hinge_right",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 1.7763568394002505e-15,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    },
+    {
+      "case": "additive_two_features",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 113,
+      "held_out_predictions": 64,
+      "max_absolute_error": 0.0,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 3,
+      "feature_schema": {
+        "n_features": 2,
+        "feature_names": [
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "case": "affine_descending",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 0.0,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    },
+    {
+      "case": "weighted_affine_zero_weights",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 8.881784197001252e-16,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    },
+    {
+      "case": "unused_trailing_feature",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 0.0,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 2,
+        "feature_names": [
+          "x",
+          "unused"
+        ]
+      }
+    },
+    {
+      "case": "interaction_two_features",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 113,
+      "held_out_predictions": 64,
+      "max_absolute_error": 0.0,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 4,
+      "feature_schema": {
+        "n_features": 2,
+        "feature_names": [
+          "x",
+          "z"
+        ]
+      }
+    },
+    {
+      "case": "affine_ascending",
+      "fit_calls": 1,
+      "validate_calls": 1,
+      "predict_calls": 1,
+      "predictions": 67,
+      "held_out_predictions": 34,
+      "max_absolute_error": 0.0,
+      "oracle": "exact rational analytic function or weighted two-variable Cramer solve",
+      "basis_count": 2,
+      "feature_schema": {
+        "n_features": 1,
+        "feature_names": [
+          "x"
+        ]
+      }
+    }
+  ],
+  "refusal_cases": [
+    "negative sample weight",
+    "all-zero sample weights",
+    "weight-vector shape mismatch",
+    "feature-name shape mismatch",
+    "JSON-null covariates; no coercion to zero"
+  ],
+  "local_gates": {
+    "native_CLI_tests": "16 passed, no skips",
+    "Rust_cargo_test_locked": "34 passed, no failures/ignored tests",
+    "cargo_fmt_check": "passed",
+    "cargo_clippy_locked_D_warnings": "passed; existing unused-anyhow Cargo manifest warning retained",
+    "Ruff_0_17_3": "check and format passed"
+  },
+  "commands": [
+    "cargo build --locked --manifest-path rust-runtime/Cargo.toml --bin mars-runtime-cli",
+    "MARS_RUNTIME_BIN=<exact binary> python -I -m pytest -q -o addopts= tests/test_native_training_contract.py",
+    "cargo test --locked --manifest-path rust-runtime/Cargo.toml",
+    "cargo fmt --manifest-path rust-runtime/Cargo.toml --check",
+    "cargo clippy --locked --manifest-path rust-runtime/Cargo.toml -- -D warnings"
+  ],
+  "environment_notes": [
+    "Rust1.101.0 matches the recovered upstream CLI artifact compiler.",
+    "PYO3_PYTHON explicitly selects isolated Python3.14.10; Rust test execution requires its lib directory on LD_LIBRARY_PATH in this workspace.",
+    "Python3.15.1/pytest9.2.0 drives the CLI subprocess tests; this is not a claim of Python3.15 MARS-estimator support."
+  ],
+  "preserved_failures": [
+    {
+      "case": "received artifact shape/weight boundary",
+      "result": "4 failed, 11 passed across15 actual native fit invocations",
+      "original_artifact_id": 18237471517,
+      "original_artifact_zip_sha256": "3b9d2229d2facbd5f3d02ed31e2d839ebf3ac7de3a959dc8eab63b08f12f2932",
+      "original_binary_sha256": "29bbaa86bc957e0637f409fd318729f5f8f9ed1965e650862e2b24bbbe95908a",
+      "archive_sha256": "ae34643569bdf0d6324e0cb5a151a09913838238ff5a5fee8bb8701b522bd433"
+    },
+    {
+      "case": "initial local build",
+      "result": "Default Python3.12 link configuration lacked libpython3.12; failed before native execution.",
+      "receipt_sha256": "9877e59f01a76f73845a23d984c129fa441c32d4a0a97d53b986c97c05288cbd"
+    },
+    {
+      "case": "initial local Rust test loader",
+      "result": "Compiled test binary could not locate libpython3.14.so.1.0; no tests ran. Explicit isolated library path corrected the execution environment.",
+      "log_sha256": "eae6976a4b06996df0e4159cffa564532ebe643d87207ce99c9d1b67da7ce70f"
+    },
+    {
+      "case": "first DE public-boundary diagnostic",
+      "result": "Accidentally ran on default Python3.12.16; retained as source-only diagnostic. Successor replay on required3.15.1 passed.",
+      "diagnostic_receipt_sha256": "007f798c7f25e738f71bacc5536d0d81e99ae6b2e69c83b1eac8ae3faf9b975f",
+      "supported_replay_receipt_sha256": "779cf3fe8293533e741b8553b9c2bcb3ba99e9911c2e4bf65d0a8c9a16dabce7"
+    }
+  ],
+  "distinct_method_comparison": {
+    "status": "completed_with_preserved_discrepancies; not a parity pass",
+    "DE_reference": {
+      "repository": "edithatogo/digitalequity",
+      "revision": "9832498c4a1b7f4b6bca73b4e23f486be29e34b5",
+      "tree": "0fee628ee33ed456703e9681e847a330b3ca4b64",
+      "path": "frontier/quasi_experimental_frontier.py",
+      "blob": "140fccef75f87b70b7adf838a4e66e372c1d76b9",
+      "purpose": "Frozen independent historical/application control for comparing distinct fit methods; not a production mirror.",
+      "sha256": "d60f6ef4f9afba0f5f2b5d29d06ebd6d5471c21780e33f3460556a61f911355d"
+    },
+    "raw_cli_sha256": "49f6a4064dc44a435ba6fe6510f9be8f241a882ea6a2a030f002eef0baf37d03",
+    "native_fit_calls": 3,
+    "native_predict_calls": 3,
+    "controls": [
+      {
+        "id": "linear_plus_hinge_at_de_grid",
+        "oracle": {
+          "intercept": "2",
+          "linear_slope": "1",
+          "hinge_slope": "3",
+          "right_hinge_knot": "0"
+        },
+        "native_fit_calls": 1,
+        "native_predict_calls": 1,
+        "training_rows": 33,
+        "held_out_rows": 34,
+        "raw_basis_count": 2,
+        "de_basis_count": 3,
+        "raw_train_max_absolute_error": 1.25,
+        "raw_heldout_max_absolute_error": 1.125,
+        "de_train_max_absolute_error": 2.3106849766918458e-11,
+        "de_heldout_max_absolute_error": 2.4243718144134618e-11,
+        "between_method_max_absolute_difference": 1.2500000000103946,
+        "equivalence_claim": false
+      },
+      {
+        "id": "linear_plus_hinge_off_de_grid",
+        "oracle": {
+          "intercept": "2",
+          "linear_slope": "1",
+          "hinge_slope": "3",
+          "right_hinge_knot": "1/2"
+        },
+        "native_fit_calls": 1,
+        "native_predict_calls": 1,
+        "training_rows": 33,
+        "held_out_rows": 34,
+        "raw_basis_count": 3,
+        "de_basis_count": 3,
+        "raw_train_max_absolute_error": 1.3459383504384452,
+        "raw_heldout_max_absolute_error": 1.267813628359507,
+        "de_train_max_absolute_error": 0.7562474290499268,
+        "de_heldout_max_absolute_error": 0.7145400555400179,
+        "between_method_max_absolute_difference": 0.7353603156646371,
+        "equivalence_claim": false
+      },
+      {
+        "id": "pure_hinge_off_de_grid",
+        "oracle": {
+          "intercept": "2",
+          "linear_slope": "0",
+          "hinge_slope": "3",
+          "right_hinge_knot": "1/2"
+        },
+        "native_fit_calls": 1,
+        "native_predict_calls": 1,
+        "training_rows": 33,
+        "held_out_rows": 34,
+        "raw_basis_count": 2,
+        "de_basis_count": 3,
+        "raw_train_max_absolute_error": 1.7763568394002505e-15,
+        "raw_heldout_max_absolute_error": 1.7763568394002505e-15,
+        "de_train_max_absolute_error": 0.756247429050461,
+        "de_heldout_max_absolute_error": 0.7145400555406862,
+        "between_method_max_absolute_difference": 0.7562474290504597,
+        "equivalence_claim": false
+      }
+    ],
+    "conclusion": "Retain the DE quantile hinge-pair ridge fitter as a distinct method. The raw unregularized single-term/GCV fitter is not a qualified substitute."
+  },
+  "remaining_limits": [
+    "minspan and threshold are serialized but not used by the raw candidate-selection/stopping implementation; this change does not repair or qualify those parameters.",
+    "allow_linear=false disables continuous hinge generation in the current raw core; do not equate this with the Python estimator policy.",
+    "Raw JSON fitting is bounded to the declared finite numeric controls; categorical, missing-data training, general model selection and statistical equivalence are not qualified.",
+    "Per-term absent scores remain null. The new boundary checks do not establish complete fitting diagnostics.",
+    "No default DE application binding or runtime installation is added. Prediction Stage B and any future training cutover require separate receiving evidence."
+  ],
+  "rollback": "Retain DE pin53c8a6aa0655a2a5410e9e343a621964efd5737a and all independent controls. If upstream regression occurs, revert this narrow boundary change through protected review; do not silently fall back or replace a fit method.",
+  "evidence_classes": [
+    "synthetic_known_answer",
+    "independent_method_comparison"
+  ],
+  "protected_data": false,
+  "research_publication_authorized": false,
+  "empirical_scientific_claim": false,
+  "Stage_B_retirement": false,
+  "evidence_digests": {
+    "artifact-provenance-v1.json": "0dc3992fe4887047733ecade4d0ccb190c9938c9051ad1da8235b0b3f34927d2",
+    "upstream-build-163237985429.log": "f2196f97feeda7d46b0dcf2ac104cb29387ad4e36002121c7c140826bf43751a",
+    "native-qualification-v1.json": "5912337612395444062d79193d1199d9d3b3b02ed5a534b45ddf194d9932b0dc",
+    "native-qualification-v2.json": "23c8f46dce3865eb7eb305042eb2b97664feb22935337917d467bc4afb008fc5",
+    "native-green-artifacts-v2.zip": "c7378939fdb2f68516c7fa5cd6f283fdf84e8c246965f8ae399d68e39df02006",
+    "method-comparison-v1/receipt.json": "b6a85957da713b2d3124f81e2b3deb3fd263ef22cae00cd8397384e22c7ad683",
+    "application-replay-v2/receipt.json": "779cf3fe8293533e741b8553b9c2bcb3ba99e9911c2e4bf65d0a8c9a16dabce7",
+    "cargo-tests-with-loader.log": "cc6b41ffa0de4c829158ee958321e6fae85a16d14ada194c7eeaeedaf3c0c621",
+    "quality.json": "405245045d5a0f89ef9e2ff22df1a41c8c215e69b4f38da7d35f6df8607bf722"
+  }
+}

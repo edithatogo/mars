@@ -1,0 +1,36 @@
+{
+  "schema_version": "mars.native-training-controls.v1",
+  "evidence_class": "synthetic_known_answer",
+  "units": {"features": "dimensionless", "outcome": "synthetic_units"},
+  "missingness": "finite complete numeric controls only",
+  "protected_data": false,
+  "research_publication_authorized": false,
+  "interface": "mars-runtime-cli fit --request-file, followed by validate and predict",
+  "training_parity_claim": false,
+  "default_params": {
+    "max_terms": 3, "max_degree": 1, "penalty": 3.0,
+    "minspan": 0.0, "endspan": 0.0, "threshold": 0.001,
+    "allow_linear": true, "allow_missing": false, "categorical_features": []
+  },
+  "cases": [
+    {"id": "affine_ascending", "kind": "affine", "intercept": "1", "slope": "2", "params": {"max_terms": 2, "endspan": 1000.0}},
+    {"id": "affine_descending", "kind": "affine", "intercept": "-3/2", "slope": "-3/4", "params": {"max_terms": 2, "endspan": 1000.0}},
+    {"id": "affine_small_slope", "kind": "affine", "intercept": "5/2", "slope": "1/16", "params": {"max_terms": 2, "endspan": 1000.0}},
+    {"id": "weighted_affine_zero_weights", "kind": "affine", "intercept": "1/4", "slope": "3/2", "weights": "zero_every_fifth", "params": {"max_terms": 2, "endspan": 1000.0}},
+    {"id": "weighted_noisy_affine", "kind": "weighted_noisy_affine", "intercept": "1", "slope": "2", "weights": "one_to_four", "params": {"max_terms": 2, "endspan": 1000.0}},
+    {"id": "hinge_right", "kind": "hinge", "intercept": "2", "slope": "3", "knot": "1/2", "right": true, "params": {}},
+    {"id": "hinge_left", "kind": "hinge", "intercept": "-1", "slope": "-2", "knot": "-1/2", "right": false, "params": {}},
+    {"id": "additive_two_features", "kind": "additive", "intercept": "2", "slope": "3", "slope_z": "-2", "params": {"max_terms": 3, "endspan": 1000.0}},
+    {"id": "interaction_two_features", "kind": "interaction", "intercept": "2", "slope": "3", "slope_z": "-2", "interaction": "3/2", "params": {"max_terms": 4, "max_degree": 2, "endspan": 1000.0}},
+    {"id": "constant_preserves_feature_schema", "kind": "constant", "intercept": "3", "params": {"max_terms": 1}},
+    {"id": "unused_trailing_feature", "kind": "unused_trailing", "intercept": "1", "slope": "2", "params": {"max_terms": 2, "endspan": 1000.0}}
+  ],
+  "absolute_tolerance": 1e-10,
+  "relative_tolerance": 1e-12,
+  "limits": [
+    "Analytic controls qualify only the specified finite numeric raw CLI requests and predictions.",
+    "These controls do not establish candidate-selection, pruning, or statistical equivalence to Python Earth or other fitters.",
+    "The compiled Earth.fit support decision is unchanged.",
+    "No empirical, causal, economic, protected-data, or publication authorization follows from these controls."
+  ]
+}

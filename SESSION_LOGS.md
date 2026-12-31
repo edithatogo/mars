@@ -2,6 +2,28 @@
 
 This file records significant decisions, tool outputs, and progress during development sessions for the `pymars` library.
 
+## 2026-12-30 Bounded Raw-Fit Contract (Receiving Pending)
+
+The received native CLI produced invalid feature schemas for constant fits and
+unused trailing input columns, and accepted negative sample weights. The narrow
+repair retains the complete input width, validates the exported ModelSpec, and
+enforces the existing finite, nonnegative weight contract. It changes no fitting
+algorithm or compiled `Earth.fit` support flag.
+
+The frozen pre-fix suite recorded four failures across 15 native fit calls. The
+corrected local suite records 16 native fit calls (11 successful and five
+refused), 11 validations and 829 predictions, including 434 held-out predictions.
+Independent analytic/rational controls have maximum absolute error
+`1.7763568394002505e-15`. All 34 Rust tests, format and locked Clippy pass. Initial
+Python link and loader failures remain in the evidence. These are local Rust
+1.101.0 results with Python3.14.10 selected for PyO3; hosted qualification and
+independent protected receiving remain open.
+
+Separate declared controls preserve substantial differences from Digital
+Equity's quantile hinge-pair ridge fitter. Neither method is a general replacement
+for the other. No empirical, publication, broad training-parity or downstream
+retirement claim follows. See the [versioned receipt](conductor/tracks/rust_training_core_migration_after_bindings_20260428/native-fit-contract-20261230.json).
+
 ## 2026-12-18 Source-bound Codecov Publication (In Progress)
 
 Current main `0e9aeb45` already has genuine native coverage and a processed
