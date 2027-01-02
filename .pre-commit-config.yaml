@@ -1,11 +1,15 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: b831c3dc5d27d9da294ae4e915773b99aa24a7c5 # v0.15.10
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         files: ^(pymars|tests)/
       - id: ruff-format
         files: ^(pymars|tests)/
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 9c045ec19dc98040ec6b39dc18b1939e9640187a # 0.14.0
+    hooks:
+      - id: uv-lock
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.1
