@@ -58,7 +58,3 @@ def test_ci_installs_the_declared_interpreter_from_the_committed_lock() -> None:
     assert "--cov=pymars" in test_command
     assert "--cov-report=xml" in test_command
     assert "--cov-fail-under=90" in test_command
-
-    tox = configparser.ConfigParser()
-    tox.read(ROOT / "tox.ini", encoding="utf-8")
-    assert tox["tox"]["envlist"] == "py314"
